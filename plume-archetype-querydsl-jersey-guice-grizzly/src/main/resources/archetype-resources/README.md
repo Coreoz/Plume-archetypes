@@ -12,7 +12,23 @@ Install [Lombok](https://projectlombok.org/): http://jnb.ociweb.com/jnb/jnbJan20
 
 Launching the server
 --------------------
-Just run the `${package}.WebApplication` class, you can then open your browser to <http://localhost:8080>.
+From your IDE, just run the `${package}.WebApplication` class, you can then open your browser to <http://localhost:8080>.
+
+From the command line, run:
+```sh
+mvn compile exec:java
+```
+The `compile` phase is required: `exec:java` alone does not compile and may run outdated classes.
+
+The HTTP port can be overridden:
+```sh
+mvn compile exec:java -Dhttp.port=8081
+```
+
+The main class can also be overridden, for example to run the Querydsl generator:
+```sh
+mvn compile exec:java -Dexec.mainClass=${package}.db.QuerydslGenerator
+```
 
 Configuration
 -------------

@@ -15,6 +15,8 @@ Getting started
 [Maven archetype](https://maven.apache.org/guides/introduction/introduction-to-archetypes.html) with the command:
 `mvn archetype:generate -DarchetypeGroupId=com.coreoz -DarchetypeArtifactId=plume-archetype-querydsl-jersey-guice-grizzly -DarchetypeVersion=5.0.0-beta1`
 2. See next section to [finalize project creation](#finalizing-project-creation)
+3. Start the application from the command line with `mvn compile exec:java`
+   (see the generated `README.md` for port and main class overrides)
 
 Finalizing project creation
 ---------------------------

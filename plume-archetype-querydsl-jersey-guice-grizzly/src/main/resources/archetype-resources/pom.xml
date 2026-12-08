@@ -16,6 +16,9 @@
 		<maven.compiler.target>25</maven.compiler.target>
 
 		<plume-dependencies.version>${plume-dependencies-version}</plume-dependencies.version>
+
+		<!-- single source of truth for the main class: used by the jar manifest and by exec:java -->
+		<exec.mainClass>${package}.WebApplication</exec.mainClass>
 	</properties>
 
 	<build>
@@ -52,9 +55,18 @@
 				<configuration>
 					<archive>
 						<manifest>
-							<mainClass>${package}.WebApplication</mainClass>
+							<mainClass>${exec.mainClass}</mainClass>
 						</manifest>
 					</archive>
+				</configuration>
+			</plugin>
+			<!-- start the application from the command line: mvn compile exec:java -->
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.6.3</version>
+				<configuration>
+					<mainClass>${exec.mainClass}</mainClass>
 				</configuration>
 			</plugin>
 			<!-- build a zip with all the dependencies and starting scripts -->
